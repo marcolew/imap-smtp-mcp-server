@@ -1,0 +1,95 @@
+@{
+    var title = ViewData["Title"] as string ?? "Mail MCP";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>@title — Mail MCP</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+            --bg: #f4f5f7;
+            --card: #ffffff;
+            --fg: #1b1d21;
+            --muted: #5c6370;
+            --line: #d9dce2;
+            --accent: #1f6feb;
+            --danger-bg: #fdeded;
+            --danger-fg: #8a1c1c;
+            --warn-bg: #fff6e5;
+            --warn-fg: #7a4b00;
+        }
+        @@media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #16181d;
+                --card: #1e2127;
+                --fg: #e6e8ec;
+                --muted: #9aa1ad;
+                --line: #30343c;
+                --accent: #4c93ff;
+                --danger-bg: #3a1d1d;
+                --danger-fg: #ffb4b4;
+                --warn-bg: #3a2f17;
+                --warn-fg: #ffd98a;
+            }
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: var(--bg);
+            color: var(--fg);
+            font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+        .card {
+            width: 100%;
+            max-width: 26rem;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 28px;
+        }
+        h1 { font-size: 1.15rem; margin: 0 0 4px; }
+        .sub { color: var(--muted); font-size: .9rem; margin: 0 0 20px; }
+        label { display: block; font-weight: 600; font-size: .85rem; margin: 14px 0 5px; }
+        input[type=text], input[type=password] {
+            width: 100%; padding: 9px 11px; font-size: 1rem;
+            border: 1px solid var(--line); border-radius: 7px;
+            background: var(--bg); color: var(--fg);
+        }
+        input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+        .actions { display: flex; gap: 10px; margin-top: 22px; }
+        button {
+            flex: 1; padding: 10px 14px; font-size: .95rem; font-weight: 600;
+            border-radius: 7px; border: 1px solid var(--line);
+            background: var(--card); color: var(--fg); cursor: pointer;
+        }
+        button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+        .error { background: var(--danger-bg); color: var(--danger-fg); padding: 10px 12px; border-radius: 7px; font-size: .9rem; margin-bottom: 16px; }
+        .warn { background: var(--warn-bg); color: var(--warn-fg); padding: 10px 12px; border-radius: 7px; font-size: .85rem; margin: 16px 0; }
+        ul.scopes { margin: 10px 0 0; padding-left: 20px; }
+        ul.scopes li { margin-bottom: 6px; }
+        .host { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; }
+        input[type=file] {
+            width: 100%; padding: 9px 11px; font-size: .95rem;
+            border: 1px dashed var(--line); border-radius: 7px; background: var(--bg); color: var(--fg);
+        }
+        ul.results { list-style: none; padding: 0; margin: 12px 0; }
+        ul.results li { padding: 8px 10px; border-radius: 7px; margin-bottom: 6px; font-size: .9rem; word-break: break-word; }
+        ul.results li.ok { background: var(--bg); border: 1px solid var(--line); }
+        ul.results li.failed { background: var(--danger-bg); color: var(--danger-fg); }
+    </style>
+</head>
+<body>
+    <main class="card">
+        @RenderBody()
+    </main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+@page
+@model ImapSmtpMcp.Pages.Account.SignedInModel
+@{
+    ViewData["Title"] = "Signed in";
+}
+
+<h1>You are signed in</h1>
+<p class="sub">Signed in as <strong>@Model.UserName</strong>.</p>
+
+<p>
+    This page is the sign-in for MCP clients. There is nothing to do here —
+    an application that asked you to sign in will have continued on its own.
+</p>
+
+<form method="post" action="~/connect/logout">
+    <div class="actions">
+        <button type="submit">Sign out</button>
+    </div>
+</form>

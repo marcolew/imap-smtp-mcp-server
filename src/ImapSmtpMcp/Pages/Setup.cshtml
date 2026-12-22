@@ -1,0 +1,48 @@
+@page
+@model ImapSmtpMcp.Pages.SetupModel
+@{
+    ViewData["Title"] = "Set up";
+}
+
+@if (Model.Done)
+{
+    <h1>Account created</h1>
+    <p class="sub">You can now connect MCP clients to <strong>@Model.MailboxAddress</strong> and sign in as <strong>@Model.UserName</strong>.</p>
+    <div class="actions">
+        <a href="@Model.ContinueUrl"><button class="primary" type="button">Continue</button></a>
+    </div>
+}
+else
+{
+    <h1>Create the account</h1>
+    <p class="sub">
+        This account authorizes MCP clients to use the mailbox <strong>@Model.MailboxAddress</strong>.
+        There is exactly one; it can be created once.
+    </p>
+
+    @if (!string.IsNullOrEmpty(Model.Error))
+    {
+        <div class="error" role="alert">@Model.Error</div>
+    }
+
+    <form method="post">
+        <input type="hidden" name="returnUrl" value="@Model.ReturnUrl" />
+
+        <label for="setupToken">Setup token</label>
+        <input id="setupToken" name="SetupToken" type="password" autocomplete="off" required />
+        <p class="sub">Printed in the server log at startup, or set as <code>Account__SetupToken</code>.</p>
+
+        <label for="userName">User name</label>
+        <input id="userName" name="UserName" type="text" value="@Model.UserName" autocomplete="username" required />
+
+        <label for="password">Password (at least @Model.MinPasswordLength characters)</label>
+        <input id="password" name="Password" type="password" autocomplete="new-password" required />
+
+        <label for="confirm">Repeat password</label>
+        <input id="confirm" name="Confirm" type="password" autocomplete="new-password" required />
+
+        <div class="actions">
+            <button class="primary" type="submit">Create account</button>
+        </div>
+    </form>
+}

@@ -1,0 +1,15 @@
+bin/
+obj/
+*.user
+.vs/
+.idea/
+.vscode/
+TestResults/
+# Runtime state: SQLite database and generated token certificates.
+data/
+src/ImapSmtpMcp/data/
+*.pfx
+*.db
+*.db-shm
+*.db-wal
+.env

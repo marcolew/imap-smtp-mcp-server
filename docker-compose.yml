@@ -1,0 +1,31 @@
+# Copy .env.example to .env, fill it in, then: docker compose up -d
+# Put a TLS-terminating reverse proxy (Caddy, Traefik, nginx) in front and set MCP_PUBLIC_BASE_URL
+# to the https URL it serves.
+services:
+  imap-smtp-mcp:
+    build: .
+    image: imap-smtp-mcp:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - mcp-data:/data
+    environment:
+      Mcp__PublicBaseUrl: ${MCP_PUBLIC_BASE_URL}
+      Mail__Address: ${MAIL_ADDRESS}
+      Mail__DisplayName: ${MAIL_DISPLAY_NAME:-}
+      Mail__Imap__Host: ${IMAP_HOST}
+      Mail__Imap__Port: ${IMAP_PORT:-993}
+      Mail__Imap__Security: ${IMAP_SECURITY:-SslOnConnect}
+      Mail__Imap__UserName: ${IMAP_USERNAME:-}
+      Mail__Imap__Password: ${IMAP_PASSWORD}
+      Mail__Smtp__Host: ${SMTP_HOST}
+      Mail__Smtp__Port: ${SMTP_PORT:-587}
+      Mail__Smtp__Security: ${SMTP_SECURITY:-StartTls}
+      Mail__Smtp__UserName: ${SMTP_USERNAME:-}
+      Mail__Smtp__Password: ${SMTP_PASSWORD:-}
+      Mail__Send__SaveToSent: ${SAVE_TO_SENT:-true}
+      Account__SetupToken: ${SETUP_TOKEN:-}
+
+volumes:
+  mcp-data:

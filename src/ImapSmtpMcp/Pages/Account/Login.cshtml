@@ -1,0 +1,26 @@
+@page
+@model ImapSmtpMcp.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Sign in";
+}
+
+<h1>Sign in</h1>
+<p class="sub">An application is asking to connect to the mailbox <strong>@Model.MailboxAddress</strong> on your behalf.</p>
+
+@if (!string.IsNullOrEmpty(Model.Error))
+{
+    <div class="error" role="alert">@Model.Error</div>
+}
+
+<form method="post">
+    <label for="userName">User name</label>
+    <input id="userName" name="UserName" type="text" value="@Model.UserName"
+           autocomplete="username" autofocus required />
+
+    <label for="password">Password</label>
+    <input id="password" name="Password" type="password" autocomplete="current-password" required />
+
+    <div class="actions">
+        <button class="primary" type="submit">Sign in</button>
+    </div>
+</form>

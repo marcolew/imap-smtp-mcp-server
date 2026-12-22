@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ImapSmtpMcp/ImapSmtpMcp.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ImapSmtpMcp.Tests/ImapSmtpMcp.Tests.csproj" />
+  </Folder>
+</Solution>

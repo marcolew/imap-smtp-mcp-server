@@ -1,0 +1,60 @@
+@page
+@model ImapSmtpMcp.Pages.Account.ConsentModel
+@{
+    ViewData["Title"] = "Authorize";
+}
+
+<h1>Allow access to the mailbox?</h1>
+<p class="sub">
+    <strong>@Model.ClientName</strong> is asking to use the mailbox <strong>@Model.MailboxAddress</strong> as
+    <strong>@Model.UserName</strong>.
+</p>
+
+@if (Model.SendsMail)
+{
+    <div class="warn">
+        This includes <strong>sending mail in your name</strong>. Messages an agent sends cannot be called back.
+    </div>
+}
+
+@if (Model.Scopes.Count > 0)
+{
+    <div>
+        It will be able to:
+        <ul class="scopes">
+            @foreach (var scope in Model.Scopes)
+            {
+                <li>@scope</li>
+            }
+        </ul>
+    </div>
+}
+
+@* The spec requires showing where the authorization code will be sent. A
+   loopback redirect can be claimed by any program on this machine, so the
+   person approving needs to see the destination before they do. *@
+<div class="warn">
+    After you approve, the authorization is sent to
+    <span class="host">@Model.RedirectHost</span>.
+    @if (Model.IsLoopbackRedirect)
+    {
+        <text>
+            That is a program running on this computer. Only continue if you just
+            started it yourself.
+        </text>
+    }
+</div>
+
+@* "~/" resolves under the path base; a bare "/connect/..." would miss it. *@
+<form method="post" action="~/connect/authorize">
+    @* The original authorization parameters travel with the approval so the
+       server can rebuild the request it is being asked to approve. *@
+    @foreach (var parameter in Model.RequestParameters)
+    {
+        <input type="hidden" name="@parameter.Key" value="@parameter.Value" />
+    }
+    <div class="actions">
+        <button class="primary" type="submit" name="submit.Approve" value="yes">Allow</button>
+        <button type="submit" name="submit.Deny" value="yes">Cancel</button>
+    </div>
+</form>
