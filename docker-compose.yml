@@ -3,8 +3,8 @@
 # to the https URL it serves.
 services:
   imap-smtp-mcp:
-    build: .
-    image: imap-smtp-mcp:latest
+    # Published by GitHub Actions; replace with "build: ." to build from source.
+    image: ghcr.io/marcolew/imap-smtp-mcp-server:latest
     restart: unless-stopped
     ports:
       - "127.0.0.1:8080:8080"

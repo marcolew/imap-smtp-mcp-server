@@ -1,5 +1,8 @@
 # imap-smtp-mcp-server
 
+[![CI](https://github.com/marcolew/imap-smtp-mcp-server/actions/workflows/ci.yml/badge.svg)](https://github.com/marcolew/imap-smtp-mcp-server/actions/workflows/ci.yml)
+[![Docker image](https://github.com/marcolew/imap-smtp-mcp-server/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/marcolew/imap-smtp-mcp-server/actions/workflows/docker-publish.yml)
+
 A self-hosted [Model Context Protocol](https://modelcontextprotocol.io) server that gives AI agents
 access to **one email mailbox over IMAP and SMTP**: search and read mail, organise it, write drafts,
 and send, reply and forward. It is written in C# / ASP.NET Core and protected by its own
@@ -48,6 +51,9 @@ source of instructions.
 ## Quick start
 
 ### With Docker
+
+Images for linux/amd64 and linux/arm64 are published to the GitHub Container Registry:
+`ghcr.io/marcolew/imap-smtp-mcp-server:latest` (main branch) and `:<version>` for releases.
 
 ```bash
 cp .env.example .env        # fill in the mailbox and the public URL
@@ -182,6 +188,14 @@ Mail__Imap__Password=secret Mail__Smtp__Host=127.0.0.1 Mail__Smtp__Port=3025 Mai
 Account__SetupToken=dev ASPNETCORE_ENVIRONMENT=Development dotnet run --project src/ImapSmtpMcp &
 python3 scripts/e2e_oauth_flow.py --setup-token dev --password 'a-long-password' \
     --call 'mail_list_folders={}' --call 'mail_search={"limit":5}'
+```
+
+## Releases
+
+Push a version tag to publish a versioned image:
+
+```bash
+git tag v0.1.0 && git push origin v0.1.0     # ghcr.io/marcolew/imap-smtp-mcp-server:0.1.0, :0.1, :0
 ```
 
 ## License

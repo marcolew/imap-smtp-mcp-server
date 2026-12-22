@@ -1,10 +1,12 @@
 # docker build -t imap-smtp-mcp .
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+# Published images: ghcr.io/marcolew/imap-smtp-mcp-server (linux/amd64, linux/arm64)
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+ARG TARGETARCH
 WORKDIR /src
 COPY src/ImapSmtpMcp/ImapSmtpMcp.csproj src/ImapSmtpMcp/
-RUN dotnet restore src/ImapSmtpMcp/ImapSmtpMcp.csproj
+RUN dotnet restore src/ImapSmtpMcp/ImapSmtpMcp.csproj -a $TARGETARCH
 COPY src/ src/
-RUN dotnet publish src/ImapSmtpMcp/ImapSmtpMcp.csproj -c Release -o /app/publish --no-restore /p:UseAppHost=false
+RUN dotnet publish src/ImapSmtpMcp/ImapSmtpMcp.csproj -c Release -a $TARGETARCH -o /app/publish --no-restore /p:UseAppHost=false
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
 WORKDIR /app
